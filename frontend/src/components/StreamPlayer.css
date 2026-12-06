@@ -1,0 +1,33 @@
+.stream-player { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #000; }
+.stream-player--active { outline: 2px solid #e50914; outline-offset: -2px; }
+.stream-player__video { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #000; }
+.stream-player__topbar, .stream-player__controls { position: absolute; right: 0; left: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: .8rem 1rem; color: #fff; opacity: 0; transition: opacity .2s ease; }
+.stream-player:hover .stream-player__topbar, .stream-player:hover .stream-player__controls, .stream-player--active .stream-player__topbar, .stream-player--active .stream-player__controls { opacity: 1; }
+.stream-player--show-controls .stream-player__topbar, .stream-player--show-controls .stream-player__controls { opacity: 1; }
+.stream-player__topbar { top: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .85), transparent); }
+.stream-player__top-actions .player-icon-button.is-favourite { color: #ffd75e; background: rgba(0, 0, 0, .75); }
+.stream-player__title, .stream-player__top-actions, .stream-player__actions, .stream-player__volume { display: flex; align-items: center; gap: .5rem; }
+.stream-player__title strong { max-width: 28vw; overflow: hidden; font-size: .85rem; text-overflow: ellipsis; white-space: nowrap; }
+.stream-player__controls { bottom: 0; padding-top: 2.5rem; color: #bdbdc2; font-size: .75rem; background: linear-gradient(0deg, rgba(0, 0, 0, .85), transparent); }
+.stream-player__volume-slider { width: 5.5rem; accent-color: #e50914; cursor: pointer; }
+.stream-player__status { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; align-content: center; gap: .65rem; padding: 1rem; color: #fff; text-align: center; background: rgba(0, 0, 0, .54); }
+.stream-player__status p { max-width: 360px; margin: 0; color: #e2e2e4; font-size: .85rem; }
+.stream-player__status-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.stream-player__status button { display: inline-flex; align-items: center; gap: .45rem; border: 0; border-radius: 4px; padding: .55rem .8rem; color: #fff; background: #e50914; font-size: .8rem; font-weight: 700; }
+.stream-player__report-backdrop { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, .7); }
+.stream-player__report { display: flex; flex-direction: column; gap: .8rem; width: min(390px, 100%); border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px; padding: 1rem; color: #fff; background: #17171c; box-shadow: 0 20px 60px rgba(0, 0, 0, .55); }
+.stream-player__report-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.stream-player__report-header strong { display: block; margin-top: .3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stream-player__report label { display: flex; flex-direction: column; gap: .35rem; color: #bdbdc2; font-size: .75rem; font-weight: 700; }
+.stream-player__report label span { color: #89898f; font-weight: 400; }
+.stream-player__report select, .stream-player__report textarea { width: 100%; border: 1px solid rgba(255, 255, 255, .14); border-radius: 4px; padding: .6rem .7rem; color: #fff; background: #24242b; outline: none; resize: vertical; }
+.stream-player__report select:focus, .stream-player__report textarea:focus { border-color: #e50914; }
+.stream-player__report-error { margin: 0; color: #ff9b9f; font-size: .78rem; }
+.stream-player__report-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+.stream-player__report-cancel, .stream-player__report-submit { border: 0; border-radius: 4px; padding: .55rem .8rem; color: #fff; font-size: .8rem; font-weight: 700; }
+.stream-player__report-cancel { background: rgba(255, 255, 255, .12); }
+.stream-player__report-submit { background: #e50914; }
+.stream-player__report-submit:disabled { opacity: .65; }
+.stream-player--compact .stream-player__topbar, .stream-player--compact .stream-player__controls { padding: .55rem .65rem; }
+.stream-player--compact .stream-player__title strong { max-width: 18vw; font-size: .75rem; }
+.stream-player--compact .stream-player__volume-slider { width: 3.5rem; }

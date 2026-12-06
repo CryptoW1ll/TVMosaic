@@ -8,3 +8,4 @@ node_modules
 /usapi/obj
 /TVFeedsApi/obj
 usapi/appsettings.json
+/.codex

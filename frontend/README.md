@@ -1,22 +1,41 @@
-# React + Vite
+# TV Mosaic frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend is a React 19 application served by Vite. It requests the backend preflight catalogue, presents verified live channels in a Netflix-style catalogue, and opens one responsive live player at a time. The player can expand into a separate 1, 2, or 4-screen viewing workspace with one focused audio stream.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Install dependencies and start the development server:
 
-## Expanding the ESLint configuration
+```powershell
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The app runs at `http://localhost:5173` and expects the API at `http://localhost:5125`. Set `VITE_API_URL` in a local `.env` file to override the API origin, for example:
 
+```text
+VITE_API_URL=http://localhost:5125
+```
 
-# Moving to Production
+Useful checks:
 
-changed .env VITE_API_URL=http://localhost:5125 to VITE_API_URL=http://localhost:5000 as what backend is listening on.
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
 
-changed values in api.jsx.
-const API_BASE_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/Channel`;
+## Source layout
 
-Update CORS
+- `src/components/App.jsx` owns catalogue state, filtering, favorites, and entry into the player/workspace surfaces.
+- `src/components/ChannelCard.jsx` and `src/components/ChannelRow.jsx` render the catalogue rows.
+- `src/components/IPTVPlayer.jsx` provides the single-player modal.
+- `src/components/StreamPlayer.jsx` is the shared HLS playback surface used by both modes.
+- `src/components/ViewingWorkspace.jsx` provides the 1/2/4-screen layouts and per-screen channel picker.
+- `src/services/channelApi.js` is the single HTTP boundary for channel operations.
+- `src/utils/channelUtils.js` contains channel identity, filtering, and random-selection helpers.
+- `src/assets/` and `public/` contain bundled and public static assets.
+
+The frontend does not store database credentials. Keep environment files containing secrets untracked.
+
+The catalogue calls `GET /api/Channel/preflight`; the API checks HTTP(S) stream availability with a short-lived server-side cache and returns only verified channels. The initial response may report progress while checks are running.

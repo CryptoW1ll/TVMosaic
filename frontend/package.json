@@ -8,24 +8,13 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:production": "vite build --mode production",
-    "predeploy": "npm run build:production",
-    "deploy": "your-deployment-command-here"
+    "build:production": "vite build --mode production"
   },
   "dependencies": {
-    "@fortawesome/free-regular-svg-icons": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/react-fontawesome": "^0.2.2",
-    "axios": "^1.8.4",
-    "hls": "^0.0.1",
     "hls.js": "^1.6.2",
-    "lodash": "^4.17.21",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.5.0",
-    "react-iframe": "^1.8.5",
-    "react-player": "^2.16.0",
-    "react-spinners": "^0.17.0",
     "terser": "^5.39.0"
   },
   "devDependencies": {

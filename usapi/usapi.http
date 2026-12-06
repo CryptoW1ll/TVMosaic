@@ -1,6 +1,14 @@
-@usapi_HostAddress = http://localhost:5088
+@usapi_HostAddress = http://localhost:5125
 
-GET {{usapi_HostAddress}}/weatherforecast/
+GET {{usapi_HostAddress}}/health
 Accept: application/json
 
 ###
+
+GET {{usapi_HostAddress}}/health/ready
+Accept: application/json
+
+###
+
+GET {{usapi_HostAddress}}/api/Channel
+Accept: application/json
